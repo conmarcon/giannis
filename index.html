@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ioannis Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; }
+        body {
+            margin: 0; padding: 20px; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto;
+            background: linear-gradient(180deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-attachment: fixed; color: white; display: flex; justify-content: center;
+        }
+        .card {
+            width: 100%; max-width: 360px; background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px; padding: 25px; border: 1px solid rgba(255,255,255,0.2);
+            text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .flags-row { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; }
+        .flag-btn { font-size: 32px; cursor: pointer; filter: grayscale(0.9); transition: 0.3s; padding: 5px; -webkit-tap-highlight-color: transparent; }
+        .flag-btn.active { filter: grayscale(0); transform: scale(1.15); border-bottom: 2px solid var(--gold); }
+        
+        h1 { color: var(--gold); letter-spacing: 3px; margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-size: 2rem; }
+        .intro {
+            background: rgba(0,0,0,0.4); padding: 18px; border-radius: 15px;
+            border-left: 5px solid var(--gold); font-style: italic; text-align: left;
+            line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem;
+        }
+        .menu-btn {
+            background: rgba(255,255,255,0.1); width: 100%; border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 16px; margin-bottom: 12px; border-radius: 15px; color: white;
+            font-weight: bold; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; gap: 12px; outline: none; -webkit-tap-highlight-color: transparent;
+        }
+        .menu-btn i { color: var(--gold); pointer-events: none; }
+        .menu-btn span { pointer-events: none; }
+
+        #overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); z-index: 99999; justify-content: center; align-items: center;
+        }
+        .popup {
+            background: white; color: #222; width: 88%; max-width: 320px;
+            border-radius: 20px; overflow: hidden; position: relative;
+        }
+        .p-head { background: linear-gradient(to right, #1a2a6c, #801313); color: white; padding: 18px; font-weight: bold; }
+        .p-text { padding: 25px; line-height: 1.7; font-size: 1.05rem; }
+        .close-x { position: absolute; top: 10px; right: 15px; color: white; font-size: 35px; cursor: pointer; line-height: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="flags-row">
+            <div class="flag-btn active" data-l="el">🇬🇷</div>
+            <div class="flag-btn" data-l="en">🇬🇧</div>
+            <div class="flag-btn" data-l="fr">🇫🇷</div>
+            <div class="flag-btn" data-l="de">🇩🇪</div>
+        </div>
+
+        <h1 id="n-val">ΓΙΑΝΝΗΣ</h1>
+        <div id="i-val" class="intro">"Ιωάννης: Το δώρο του Θεού. Ένα όνομα που κουβαλά τη χάρη, την ευλογία και μια μακραίωνη παράδοση πνευματικής καθαρότητας."</div>
+
+        <button class="menu-btn" data-i="0"><i class="fas fa-scroll"></i> <span id="b0">Ετυμολογία & Σημασία</span></button>
+        <button class="menu-btn" data-i="1"><i class="fas fa-history"></i> <span id="b1">Ιστορική Διαδρομή</span></button>
+        <button class="menu-btn" data-i="2"><i class="fas fa-cross"></i> <span id="b2">Θρησκευτική Παράδοση</span></button>
+        <button class="menu-btn" data-i="3"><i class="fas fa-sparkles"></i> <span id="b3">Προσωπικότητα</span></button>
+    </div>
+
+    <div id="overlay">
+        <div class="popup">
+            <div class="close-x">&times;</div>
+            <div id="p-t" class="p-head"></div>
+            <div id="p-d" class="p-text"></div>
+        </div>
+    </div>
+
+    <script>
+        const repo = {
+            el: { n: "ΓΙΑΝΝΗΣ", i: '"Ιωάννης: Το δώρο του Θεού. Ένα όνομα που κουβαλά τη χάρη, την ευλογία και μια μακραίωνη παράδοση πνευματικής καθαρότητας."', b: ["Ετυμολογία & Σημασία", "Ιστορική Διαδρομή", "Θρησκευτική Παράδοση", "Προσωπικότητα"], d: ["Προέρχεται από το εβραϊκό 'Yohanan', που σημαίνει 'Ο Θεός είναι ελεήμων' ή 'Δώρο Θεού'.", "Είναι ένα από τα αρχαιότερα ονόματα που υιοθετήθηκαν από τον χριστιανισμό και ταξίδεψαν σε όλο τον κόσμο, με δεκάδες παραλλαγές (John, Jean, Hans).", "Συνδέεται με τον Ιωάννη τον Βαπτιστή και τον Ιωάννη τον Ευαγγελιστή, συμβολίζοντας την ταπεινότητα και τη βαθιά πνευματική γνώση.", "Ένας Γιάννης διακρίνεται για την ειλικρίνειά του, τη σταθερότητα και το αίσθημα δικαιοσύνης. Είναι άνθρωπος της προσφοράς και της εμπιστοσύνης."] },
+            en: { n: "JOHN", i: '"John: God\'s gift. A name carrying grace, blessing, and a centuries-old tradition of spiritual purity."', b: ["Etymology & Meaning", "Historical Path", "Religious Tradition", "Personality"], d: ["Derived from the Hebrew name 'Yohanan', meaning 'God is gracious' or 'Gift of God'.", "One of the most popular names globally, translated into almost every language (John, Juan, Giovanni, Hans).", "Associated with John the Baptist and John the Evangelist, symbolizing humility and deep spiritual wisdom.", "A John is known for his honesty, stability, and sense of justice. He is a person of integrity and trust."] },
+            fr: { n: "JEAN", i: '"Jean : le don de Dieu. Un nom portant la grâce, la bénédiction et une tradition de pureté spirituelle."', b: ["Étymologie", "Parcours Historique", "Tradition Religieuse", "Personnalité"], d: ["Vient de l'hébreu 'Yohanan', signifiant 'Dieu fait grâce' ou 'Don de Dieu'.", "Un nom universel présent dans toutes les cultures, symbolisant la continuité et la force spirituelle.", "Lié à Saint Jean le Baptiste et Saint Jean l'Évangéliste, symbolisant l'humilité και la sagesse.", "Jean se distingue par son honnêteté, son calme και sa loyauté envers ses proches."] },
+            de: { n: "HANS / JOHANNES", i: '"Johannes: Gottesgeschenk. Ein Name, der Gnade, Segen und eine lange Tradition spiritueller Reinheit in sich trägt."', b: ["Etymologie", "Historie", "Tradition", "Persönlichkeit"], d: ["Abgeleitet vom hebräischen 'Yohanan', was 'Gott ist gnädig' bedeutet.", "Einer der bedeutendsten Namen der westlichen Welt, der Standhaftigkeit und Tradition verkörpert.", "Verbunden mit Johannes dem Täufer, steht der Name für Demut und tiefes Vertrauen.", "Ein Johannes zeichnet sich durch Aufrichtigkeit, Gerechtigkeitssinn und Zuverlässigkeit aus."] }
+        };
+
+        let activeL = 'el';
+        const view = document.getElementById('overlay');
+
+        document.addEventListener('click', (e) => {
+            const f = e.target.closest('.flag-btn');
+            const m = e.target.closest('.menu-btn');
+            const c = e.target.closest('.close-x') || e.target === view;
+
+            if (f) {
+                activeL = f.dataset.l;
+                document.querySelectorAll('.flag-btn').forEach(el => el.classList.remove('active'));
+                f.classList.add('active');
+                document.getElementById('n-val').innerText = repo[activeL].n;
+                document.getElementById('i-val').innerText = repo[activeL].i;
+                for(let k=0; k<4; k++) document.getElementById('b'+k).innerText = repo[activeL].b[k];
+            }
+            if (m) {
+                const idx = m.dataset.i;
+                document.getElementById('p-t').innerText = repo[activeL].b[idx];
+                document.getElementById('p-d').innerText = repo[activeL].d[idx];
+                view.style.display = 'flex';
+            }
+            if (c) view.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
